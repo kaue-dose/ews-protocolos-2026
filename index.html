@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Acolhimento — Escola Waldorf Santos 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roxo:        #3D2B8E;
+    --roxo-claro:  #EDE9F8;
+    --roxo-medio:  #6B5CB8;
+    --laranja:     #D4520A;
+    --laranja-bg:  #FEF0E8;
+    --amarelo:     #C8860A;
+    --amarelo-bg:  #FEF9E7;
+    --verde:       #2D5016;
+    --verde-bg:    #EEF5E8;
+    --verde-bd:    #8DB86B;
+    --azul:        #1A4A6E;
+    --azul-bg:     #E8F2FA;
+    --azul-bd:     #7DB4D6;
+    --vermelho-bg: #FDEDEC;
+    --vermelho-bd: #E8A09A;
+    --cinza:       #F4F6F7;
+    --cinza-bd:    #C8C8C8;
+    --texto:       #1A1A1A;
+    --texto-suave: #555555;
+    --branco:      #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--texto);
+    background: #FAFAF8;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(61,43,142,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  nav .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  nav .nav-links {
+    display: flex; gap: 0.3rem;
+    overflow-x: auto; flex: 1;
+    scrollbar-width: none;
+  }
+  nav .nav-links::-webkit-scrollbar { display: none; }
+  nav .nav-links a {
+    font-size: 0.72rem; font-weight: 500;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    padding: 4px 10px; border-radius: 20px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  nav .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.12); }
+
+  /* ── LAYOUT ── */
+  .page-wrap { max-width: 860px; margin: 0 auto; padding: 80px 2rem 4rem; }
+
+  /* ── CAPA ── */
+  .capa {
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    border-bottom: 3px solid var(--roxo-claro);
+    margin-bottom: 4rem;
+    position: relative;
+  }
+  .capa::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(61,43,142,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .capa-escola {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em;
+    color: var(--roxo-medio); text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .capa-comissao {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; font-style: italic;
+    color: var(--texto-suave); margin-bottom: 2.5rem;
+  }
+  .capa-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--roxo);
+    margin-bottom: 0.2rem;
+  }
+  .capa-versao {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--texto-suave);
+    margin-top: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .capa-divider {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--roxo-medio), transparent);
+    margin: 1.5rem auto;
+  }
+  .capa-descricao {
+    font-size: 0.9rem; font-style: italic; color: var(--texto-suave);
+    max-width: 560px; margin: 0 auto;
+  }
+
+  /* ── SEÇÕES ── */
+  section { margin-bottom: 3.5rem; }
+  .secao-titulo {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--roxo);
+    border-bottom: 2px solid var(--roxo);
+    padding-bottom: 8px; margin-bottom: 1.4rem;
+  }
+  .subsecao-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-weight: 700;
+    color: var(--roxo);
+    margin-top: 2rem; margin-bottom: 0.8rem;
+  }
+  .subsecao-titulo.laranja { color: var(--laranja); }
+  .subsecao-titulo.azul    { color: var(--azul); }
+  .subsecao-titulo.verde   { color: var(--verde); }
+  .h3 {
+    font-size: 0.9rem; font-weight: 600; color: var(--texto);
+    margin-top: 1.2rem; margin-bottom: 0.4rem;
+  }
+  p.texto {
+    font-size: 0.95rem; margin-bottom: 0.8rem;
+    text-align: justify; color: var(--texto);
+  }
+
+  /* ── BULLETS ── */
+  ul.bul { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; }
+  ul.bul li {
+    position: relative; padding-left: 1.3rem;
+    font-size: 0.92rem; margin-bottom: 0.35rem;
+    color: var(--texto);
+  }
+  ul.bul li::before {
+    content: '•'; position: absolute; left: 0;
+    color: var(--roxo-medio); font-weight: bold;
+  }
+  ul.bul.laranja li::before { color: var(--laranja); }
+  ul.bul.azul    li::before { color: var(--azul-bd); }
+  ul.bul.verde   li::before { color: var(--verde-bd); }
+
+  /* ── CAIXAS DE CITAÇÃO ── */
+  .quote-box {
+    border-left: 4px solid var(--roxo-medio);
+    background: var(--roxo-claro);
+    padding: 1rem 1.4rem;
+    margin: 1.2rem 0;
+    border-radius: 0 8px 8px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.08rem; font-style: italic;
+    color: var(--roxo);
+  }
+  .quote-box.amarelo {
+    border-color: var(--amarelo);
+    background: var(--amarelo-bg);
+    color: var(--amarelo);
+  }
+  .quote-box.verde {
+    border-color: var(--verde-bd);
+    background: var(--verde-bg);
+    color: var(--verde);
+  }
+
+  /* ── CAIXAS DE ALERTA ── */
+  .alerta-box {
+    border: 2px solid var(--vermelho-bd);
+    background: var(--vermelho-bg);
+    padding: 1rem 1.4rem;
+    border-radius: 8px;
+    margin: 1.2rem 0;
+  }
+  .alerta-box .alerta-titulo {
+    font-size: 0.88rem; font-weight: 600;
+    color: #8B1A1A; margin-bottom: 0.4rem;
+  }
+  .alerta-box .alerta-texto {
+    font-size: 0.88rem; color: #8B1A1A;
+  }
+  .alerta-box.roxo {
+    border-color: var(--roxo-medio);
+    background: var(--roxo-claro);
+  }
+  .alerta-box.roxo .alerta-titulo,
+  .alerta-box.roxo .alerta-texto { color: var(--roxo); }
+
+  /* ── CAIXAS DE LISTA ── */
+  .lista-box { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+  .lista-box .lb-header {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.85rem; font-weight: 600; color: #fff;
+  }
+  .lista-box .lb-body {
+    padding: 0.8rem 1.1rem;
+  }
+  .lista-box .lb-body li {
+    font-size: 0.88rem; margin-bottom: 0.3rem;
+    padding-left: 1.2rem; position: relative;
+  }
+  .lista-box .lb-body li::before {
+    content: '•'; position: absolute; left: 0; font-weight: bold;
+  }
+  /* azul */
+  .lista-box.azul .lb-header  { background: var(--azul); }
+  .lista-box.azul .lb-body    { background: var(--azul-bg); border: 2px solid var(--azul); border-top: none; }
+  .lista-box.azul .lb-body li::before { color: var(--azul); }
+  /* laranja */
+  .lista-box.laranja .lb-header  { background: var(--laranja); }
+  .lista-box.laranja .lb-body    { background: var(--laranja-bg); border: 2px solid var(--laranja); border-top: none; }
+  .lista-box.laranja .lb-body li::before { color: var(--laranja); }
+
+  /* ── TABELAS ── */
+  .tabela-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead th {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.78rem; font-weight: 600;
+    color: #fff; text-align: left;
+  }
+  tbody td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--cinza-bd);
+    vertical-align: top; color: var(--texto);
+    line-height: 1.5;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: var(--cinza); }
+  tbody tr:nth-child(odd)  td { background: var(--branco); }
+
+  /* header roxo */
+  .th-roxo thead th { background: var(--roxo); }
+  .th-roxo tbody tr:nth-child(even) td { background: var(--roxo-claro); }
+  /* header laranja */
+  .th-laranja thead th { background: var(--laranja); }
+  .th-laranja tbody tr:nth-child(even) td { background: var(--laranja-bg); }
+  /* header azul */
+  .th-azul thead th { background: var(--azul); }
+  .th-azul tbody tr:nth-child(even) td { background: var(--azul-bg); }
+  /* header verde */
+  .th-verde thead th { background: var(--verde); }
+  .th-verde tbody tr:nth-child(even) td { background: var(--verde-bg); }
+
+  /* tabela de fluxo */
+  .tabela-fluxo .col-n {
+    font-size: 1rem; font-weight: 700;
+    color: var(--roxo); text-align: center;
+    width: 40px;
+  }
+  .tabela-fluxo .col-titulo { font-weight: 600; }
+  .tabela-fluxo .col-quem   { font-size: 0.8rem; color: var(--texto-suave); }
+  .tabela-fluxo .col-prazo  { font-size: 0.8rem; white-space: nowrap; }
+  .tabela-fluxo .col-como   { font-size: 0.83rem; }
+
+  /* ── RODAPÉ ── */
+  footer {
+    border-top: 2px solid var(--roxo-claro);
+    text-align: center; padding: 2.5rem 1rem 3rem;
+    margin-top: 4rem;
+  }
+  footer .f-comissao {
+    font-size: 0.88rem; font-weight: 600; color: var(--roxo);
+    margin-bottom: 0.3rem;
+  }
+  footer .f-escola { font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 0.3rem; }
+  footer .f-versao { font-size: 0.78rem; font-style: italic; color: var(--cinza-bd); }
+
+  /* ── SUMÁRIO ── */
+  .sumario-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.6rem; margin: 1rem 0;
+  }
+  .sumario-item {
+    background: var(--cinza);
+    border-left: 3px solid var(--roxo-medio);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.82rem;
+    color: var(--roxo);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .sumario-item:hover {
+    background: var(--roxo-claro);
+    border-color: var(--roxo);
+  }
+  .sumario-item .num { color: var(--texto-suave); margin-right: 4px; font-weight: 400; }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 600px) {
+    nav .nav-links a { padding: 4px 7px; font-size: 0.68rem; }
+    .page-wrap { padding: 72px 1rem 3rem; }
+    .capa { padding: 3rem 1rem 2.5rem; }
+    table { font-size: 0.78rem; }
+    thead th, tbody td { padding: 0.5rem 0.6rem; }
+  }
+
+  /* ── PAGE BREAKS (impressão) ── */
+  @media print {
+    nav { display: none; }
+    .page-wrap { padding: 0; max-width: 100%; }
+    section { page-break-inside: avoid; }
+    .capa { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Waldorf Santos</span>
+  <div class="nav-links">
+    <a href="#apresentacao">Apresentação</a>
+    <a href="#principios">Princípios</a>
+    <a href="#base-legal">Base Legal</a>
+    <a href="#gestao">Gestão</a>
+    <a href="#etnico-racial">Étnico-Racial</a>
+    <a href="#neurodiversidade">Neurodiversidade</a>
+    <a href="#genero">Gênero</a>
+    <a href="#bullying">Bullying</a>
+    <a href="#prevencao">Prevenção</a>
+    <a href="#formacao">Formação</a>
+    <a href="#monitoramento">Monitoramento</a>
+    <a href="#encerramento">Encerramento</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- CAPA -->
+  <div class="capa">
+    <p class="capa-escola">Escola Waldorf Santos</p>
+    <p class="capa-comissao">Comissão de Diversidade, Cultura e Pertencimento</p>
+    <h1 class="capa-titulo">
+      Protocolo de Acolhimento<br>
+      em Casos de Racismo,<br>
+      Injúria Racial, Bullying<br>
+      e Inclusão Escolar
+    </h1>
+    <p class="capa-versao">Versão 2.0 — 2026</p>
+    <div class="capa-divider"></div>
+    <p class="capa-descricao">Construído a partir da pesquisa com a comunidade de famílias e alinhado à Pedagogia Waldorf</p>
+  </div>
+
+  <!-- SUMÁRIO -->
+  <section>
+    <p class="secao-titulo">Sumário</p>
+    <div class="sumario-grid">
+      <a class="sumario-item" href="#apresentacao"><span class="num">1.</span> Apresentação</a>
+      <a class="sumario-item" href="#principios"><span class="num">2.</span> Princípios Waldorf</a>
+      <a class="sumario-item" href="#base-legal"><span class="num">3.</span> Base Legal</a>
+      <a class="sumario-item" href="#gestao"><span class="num">4.</span> Gestão dos Casos</a>
+      <a class="sumario-item" href="#etnico-racial"><span class="num">5.</span> Eixo Étnico-Racial</a>
+      <a class="sumario-item" href="#neurodiversidade"><span class="num">6.</span> Neurodiversidade e PCDs</a>
+      <a class="sumario-item" href="#genero"><span class="num">7.</span> Gênero e Orientação Sexual</a>
+      <a class="sumario-item" href="#bullying"><span class="num">8.</span> Bullying e Convivência</a>
+      <a class="sumario-item" href="#prevencao"><span class="num">9.</span> Calendário Preventivo</a>
+      <a class="sumario-item" href="#formacao"><span class="num">10.</span> Formação Continuada</a>
+      <a class="sumario-item" href="#monitoramento"><span class="num">11.</span> Monitoramento e Revisão</a>
+      <a class="sumario-item" href="#encerramento"><span class="num">12.</span> Considerações Finais</a>
+    </div>
+  </section>
+
+  <!-- 1. APRESENTAÇÃO -->
+  <section id="apresentacao">
+    <p class="secao-titulo">1. Apresentação</p>
+    <p class="texto">A Escola Waldorf Santos acredita que o desenvolvimento saudável de cada criança depende de um ambiente que combine liberdade e segurança, desafio e acolhimento, singularidade e pertencimento. A Pedagogia Waldorf, fundamentada nas indicações de Rudolf Steiner, compreende o ser humano em sua integralidade — corpo, alma e espírito — e reconhece que o aprendizado genuíno só é possível quando há confiança, respeito e dignidade nas relações.</p>
+    <p class="texto">Este protocolo nasce de um duplo compromisso: o da escola com seus princípios pedagógicos mais profundos, e o da comunidade que, por meio de 70 respostas ao formulário da Comissão de Diversidade, Cultura e Pertencimento, expressou com clareza que deseja uma escola mais justa, acolhedora e preparada para lidar com situações de preconceito, violência e exclusão.</p>
+
+    <div class="quote-box">
+      "Entendo que a escola deva ser um espaço seguro para todas as crianças e que qualquer tipo de violência e/ou discriminação não possa ser tolerada." — <em>Membro da comunidade Waldorf Santos</em>
+    </div>
+
+    <p class="texto">Os dados coletados no formulário revelam que 60% dos respondentes já identificaram situações de preconceito ou bullying na escola, e que parte das famílias não sabia como ou a quem reportá-las. Este protocolo é, portanto, também uma resposta prática a essa lacuna.</p>
+    <p class="texto">Ele está estruturado em torno de três eixos temáticos — Étnico-Racial, Gênero e Orientação Sexual, e Neurodiversidade e PCDs — e inclui diretrizes para o eixo transversal do bullying e da convivência. Para cada eixo, são apresentados procedimentos de acolhimento, fluxos de ação, responsabilidades e referências legais.</p>
+    <p class="texto">Este é um documento vivo. Deve ser revisado anualmente pela Comissão de Diversidade e pelo colegiado pedagógico, com participação das famílias.</p>
+  </section>
+
+  <!-- 2. PRINCÍPIOS WALDORF -->
+  <section id="principios">
+    <p class="secao-titulo">2. Princípios Norteadores — Pedagogia Waldorf e Diversidade</p>
+    <p class="texto">A Pedagogia Waldorf oferece fundamentos específicos para abordar a diversidade humana de forma profunda e coerente com sua visão de ser humano. Esses fundamentos não são periféricos à proposta pedagógica — eles estão no seu núcleo.</p>
+
+    <p class="subsecao-titulo">2.1 O ser humano como ser único e irrepetível</p>
+    <p class="texto">Rudolf Steiner descreveu cada ser humano como portador de uma biografia individual única, com dons e tarefas específicos. Essa perspectiva fundamenta o respeito radical à diferença: raça, gênero, neurodiversidade e condição social são expressões da diversidade constitutiva da humanidade, e não desvios de uma norma.</p>
+
+    <p class="subsecao-titulo">2.2 Os temperamentos e a pedagogia de cada fase</p>
+    <p class="texto">A Waldorf trabalha com ciclos de desenvolvimento humano — os setênios — que orientam abordagens pedagógicas diferenciadas para cada fase. Isso impõe responsabilidade ao tratar temas de diversidade: a linguagem, os exemplos e as intervenções devem ser adequados à maturidade da criança. O protocolo contempla essa diferenciação ao propor ações distintas por ciclo escolar.</p>
+
+    <p class="subsecao-titulo">2.3 A força do exemplo e o papel do adulto</p>
+    <p class="texto">Na pedagogia Waldorf, o adulto — professor, funcionário ou responsável — é a principal referência da criança até os 14 anos. As crianças aprendem pela imitação e pelo exemplo muito antes de aprenderem pelo conceito. Isso significa que combater o preconceito começa pelos adultos da comunidade. Como disse uma família respondente:</p>
+    <div class="quote-box amarelo">
+      "Quando os adultos se despem de seus preconceitos, ensinam também seus filhos a se comportar assim." — <em>Membro da comunidade Waldorf Santos</em>
+    </div>
+
+    <p class="subsecao-titulo">2.4 A abordagem restaurativa como caminho Waldorf</p>
+    <p class="texto">A Pedagogia Waldorf não concebe a criança que erra como criminosa a ser punida, mas como ser em desenvolvimento que precisa de orientação, compreensão e responsabilização formativa. A abordagem restaurativa — que prioriza a reparação do dano, a escuta de todas as partes e o fortalecimento dos vínculos — é a mais coerente com essa visão e com as obrigações legais da Lei 13.185/2015.</p>
+
+    <p class="subsecao-titulo">2.5 Princípios operacionais do protocolo</p>
+    <p class="texto">Todos os procedimentos deste protocolo são orientados pelos seguintes princípios:</p>
+    <ul class="bul">
+      <li><strong>Acolhimento:</strong> toda pessoa envolvida merece atenção, cuidado e escuta qualificada, sem julgamentos apressados.</li>
+      <li><strong>Proteção integral:</strong> a integridade física e emocional da vítima é prioridade absoluta em qualquer intervenção.</li>
+      <li><strong>Prevenção da revitimização:</strong> a condução dos casos não deve expor, estigmatizar ou isolar nenhuma das partes.</li>
+      <li><strong>Sigilo:</strong> as informações sobre os casos são tratadas com confidencialidade. Apenas os envolvidos e os responsáveis institucionais têm acesso.</li>
+      <li><strong>Proporcionalidade:</strong> as respostas são gradativas e adequadas à idade e à gravidade de cada situação.</li>
+      <li><strong>Participação das famílias:</strong> a escola não age sozinha. Famílias são parceiras no processo de cuidado e reparação.</li>
+      <li><strong>Continuidade:</strong> o acompanhamento não termina com a intervenção inicial. Os casos são monitorados até resolução comprovada.</li>
+    </ul>
+  </section>
+
+  <!-- 3. BASE LEGAL -->
+  <section id="base-legal">
+    <p class="secao-titulo">3. Base Legal</p>
+    <p class="texto">Este protocolo está em conformidade com o conjunto de leis e decisões judiciais que regulam os direitos de crianças e adolescentes no ambiente escolar. O conhecimento dessas normas é parte da formação de toda a equipe pedagógica.</p>
+
+    <div class="tabela-wrap">
+      <table class="th-roxo">
+        <thead><tr><th>Instrumento Legal</th><th>Tema Central</th><th>O que determina para a escola</th></tr></thead>
+        <tbody>
+          <tr><td>Constituição Federal de 1988 — art. 5º e 3º</td><td>Dignidade e igualdade</td><td>Proíbe discriminação de qualquer natureza. Base de todos os demais direitos.</td></tr>
+          <tr><td>ECA — Lei 8.069/1990</td><td>Proteção integral de crianças</td><td>Garante à criança proteção contra violência, discriminação e tratamento desumano.</td></tr>
+          <tr><td>Lei 7.716/1989 (Lei Caó)</td><td>Crime de racismo</td><td>Racismo é crime inafiançável. Inclui atos cometidos em ambiente escolar.</td></tr>
+          <tr><td>Lei 10.639/2003</td><td>História afro-brasileira</td><td>Obriga o ensino de história e cultura afro-brasileira e africana em todas as escolas.</td></tr>
+          <tr><td>Lei 11.645/2008</td><td>História indígena</td><td>Amplia a Lei 10.639 para incluir a história e cultura dos povos indígenas.</td></tr>
+          <tr><td>Lei 13.146/2015 (LBI)</td><td>Inclusão de PCDs</td><td>Proíbe negar matrícula ou cobrar por adaptações. Obriga PDI e acessibilidade.</td></tr>
+          <tr><td>Lei 12.764/2012 (Berenice Piana)</td><td>Direitos do TEA</td><td>Garante matrícula e profissional de apoio para alunos com autismo.</td></tr>
+          <tr><td>Lei 13.185/2015</td><td>Combate ao bullying</td><td>Obriga a escola a ter plano de prevenção e protocolo formal de resposta.</td></tr>
+          <tr><td>Lei 13.663/2018</td><td>Cultura de paz na LDB</td><td>Inclui na LDB a obrigação de criar canais de comunicação e prevenir violência.</td></tr>
+          <tr><td>Lei 14.811/2024</td><td>Violência institucional</td><td>Atribui ao poder público e às escolas responsabilidade por protocolos estruturados.</td></tr>
+          <tr><td>STF — ADO 26/2019</td><td>Homotransfobia</td><td>Enquadra homotransfobia como racismo. Aplicável a adultos em ambiente escolar.</td></tr>
+          <tr><td>STF — ADI 5668/2024</td><td>Discriminação de gênero</td><td>Obriga escolas a coibir bullying machista e homotransfóbico.</td></tr>
+          <tr><td>Resolução CNE/CP nº 1/2018</td><td>Nome social</td><td>Garante o uso do nome social a estudantes trans e não-binários.</td></tr>
+          <tr><td>Decreto 12.686/2025</td><td>Educação especial inclusiva</td><td>Define formação mínima de apoiadores e obriga formação continuada docente.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alerta-box">
+      <p class="alerta-titulo">⚠ Responsabilidade legal</p>
+      <p class="alerta-texto">O descumprimento das obrigações listadas acima pode gerar responsabilidade civil da escola e de seus gestores. A omissão diante de casos documentados pode ser enquadrada como negligência. A recusa de matrícula a aluno com deficiência é crime previsto na Lei 7.853/89.</p>
+    </div>
+  </section>
+
+  <!-- 4. GESTÃO -->
+  <section id="gestao">
+    <p class="secao-titulo">4. Estrutura de Gestão dos Casos</p>
+    <p class="texto">Para que este protocolo funcione na prática, é necessário definir claramente quem são os responsáveis por cada etapa. A gestão dos casos envolve três níveis complementares:</p>
+
+    <p class="subsecao-titulo">4.1 Responsáveis institucionais</p>
+    <div class="tabela-wrap">
+      <table class="th-roxo">
+        <thead><tr><th>Papel</th><th>Responsabilidades</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Professora(s) de classe</strong></td><td>Identificação de sinais, acolhimento imediato, registro inicial, comunicação à coordenação no mesmo dia.</td></tr>
+          <tr><td><strong>Coordenação pedagógica</strong></td><td>Triagem dos casos, condução das escutas, comunicação às famílias, elaboração e acompanhamento do plano de ação.</td></tr>
+          <tr><td><strong>Profissional de AEE</strong></td><td>Casos de neurodiversidade e PCD: elaboração e revisão do PDI, orientação da equipe, articulação com famílias e terapeutas externos.</td></tr>
+          <tr><td><strong>Comissão de Diversidade</strong></td><td>Gestão do canal de comunicação, monitoramento dos casos, revisão periódica do protocolo, ações preventivas e formativas.</td></tr>
+          <tr><td><strong>Direção / Mantenedora</strong></td><td>Responsabilidade legal pelos protocolos, articulação com redes externas de proteção quando necessário, comunicação formal em casos graves.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo">4.2 Canal formal de comunicação</p>
+    <p class="texto">A comunidade apontou como demanda prioritária a criação de um canal claro para reportar situações. Este canal deve reunir as seguintes características:</p>
+    <ul class="bul">
+      <li><strong>Acessível:</strong> disponível por formulário digital, e-mail institucional e presencialmente com a Comissão de Diversidade.</li>
+      <li><strong>Identificado ou anônimo:</strong> a família ou aluno pode escolher se identificar ou não no relato inicial.</li>
+      <li><strong>Responsivo:</strong> confirmação de recebimento em até 48 horas úteis.</li>
+      <li><strong>Divulgado:</strong> apresentado no início de cada ano letivo nas reuniões de famílias e afixado em local visível na escola.</li>
+    </ul>
+
+    <div class="alerta-box roxo">
+      <p class="alerta-titulo">Canal de comunicação — como funciona</p>
+      <p class="alerta-texto">E-mail da Comissão de Diversidade: <strong>diversidade@waldorfsantos.com.br</strong> (a criar) | Formulário digital: link disponível no site e grupos da escola | Presencialmente: qualquer membro da Comissão pode receber relatos com sigilo garantido.</p>
+    </div>
+
+    <p class="subsecao-titulo">4.3 Registro e confidencialidade</p>
+    <p class="texto">Todo caso deve ser registrado por escrito, independentemente de sua gravidade. O registro:</p>
+    <ul class="bul">
+      <li>Deve conter: data, descrição factual do ocorrido, envolvidos (identificados por função ou ciclo, sem nome completo no registro compartilhado), providências tomadas e próximos passos.</li>
+      <li>Fica armazenado de forma segura na coordenação pedagógica.</li>
+      <li>Não deve circular além dos responsáveis diretamente envolvidos no caso.</li>
+      <li>Pode ser solicitado pelas famílias diretamente envolvidas.</li>
+      <li>Em casos de possível crime (racismo, homotransfobia grave), deve ser preservado como eventual prova.</li>
+    </ul>
+  </section>
+
+  <!-- 5. ÉTNICO-RACIAL -->
+  <section id="etnico-racial">
+    <p class="secao-titulo">5. Eixo Étnico-Racial</p>
+    <p class="texto">90% dos respondentes da pesquisa consideram relevante ou essencial desenvolver ações sobre raça e etnia na escola. Os relatos incluem situações de preconceito contra crianças negras, segregação de alunos bolsistas e ausência de representatividade negra e indígena no currículo. O cumprimento das Leis 10.639/03 e 11.645/08 foi explicitamente cobrado pela comunidade.</p>
+
+    <p class="subsecao-titulo laranja">5.1 Como identificar uma situação racial</p>
+    <p class="texto">Situações de racismo e injúria racial podem se manifestar de formas diversas no ambiente escolar. A equipe deve estar preparada para reconhecê-las:</p>
+    <div class="lista-box laranja">
+      <div class="lb-header">Sinais que indicam situação de cunho racial</div>
+      <ul class="lb-body">
+        <li>Uso de apelidos que fazem referência a características físicas raciais (cabelo, cor de pele, traços).</li>
+        <li>Comentários que associam raça a capacidade intelectual, comportamento ou condição social.</li>
+        <li>Exclusão sistemática de crianças negras ou indígenas de brincadeiras ou grupos.</li>
+        <li>Piadas ou imitações que ridicularizam traços, culinária, música ou práticas culturais afro-brasileiras ou indígenas.</li>
+        <li>Criança que passa a evitar ir à escola, muda comportamento ou demonstra vergonha de sua aparência.</li>
+        <li>Referências ao "cabelo ruim", "cor feia" ou qualquer linguagem que deprecie fenótipos negros ou indígenas.</li>
+      </ul>
+    </div>
+
+    <p class="subsecao-titulo laranja">5.2 Fluxo de ação — situação de racismo ou injúria racial</p>
+    <div class="tabela-wrap">
+      <table class="tabela-fluxo th-laranja">
+        <thead><tr><th>Etapa</th><th>O que fazer</th><th>Quem</th><th>Prazo</th><th>Como</th></tr></thead>
+        <tbody>
+          <tr><td class="col-n">1</td><td class="col-titulo">Interrupção imediata</td><td class="col-quem">Adulto presente</td><td class="col-prazo">No ato</td><td class="col-como">Interromper com firmeza e sem exposição pública excessiva da vítima. Afastar as partes se necessário.</td></tr>
+          <tr><td class="col-n">2</td><td class="col-titulo">Acolhimento da vítima</td><td class="col-quem">Professor(a) de classe</td><td class="col-prazo">Imediato</td><td class="col-como">Escuta privada, validação do sentimento, garantia de segurança. Não minimizar ("foi só brincadeira").</td></tr>
+          <tr><td class="col-n">3</td><td class="col-titulo">Registro do ocorrido</td><td class="col-quem">Professor(a) + Coordenação</td><td class="col-prazo">Mesmo dia</td><td class="col-como">Descrição factual: o que foi dito ou feito, contexto, envolvidos, testemunhas. Usar formulário de ocorrências.</td></tr>
+          <tr><td class="col-n">4</td><td class="col-titulo">Comunicação à família da vítima</td><td class="col-quem">Coordenação pedagógica</td><td class="col-prazo">24 horas</td><td class="col-como">Contato direto, explicação do ocorrido, escuta das demandas da família, apresentação das medidas adotadas.</td></tr>
+          <tr><td class="col-n">5</td><td class="col-titulo">Escuta da criança que praticou</td><td class="col-quem">Professor(a) + Coordenação</td><td class="col-prazo">48 horas</td><td class="col-como">Abordagem pedagógica: compreender a origem do comportamento, sem punição imediata. Não expor perante a turma.</td></tr>
+          <tr><td class="col-n">6</td><td class="col-titulo">Comunicação à família da criança que praticou</td><td class="col-quem">Coordenação pedagógica</td><td class="col-prazo">48–72 horas</td><td class="col-como">Reunião presencial ou videoconferência. Apresentar o ocorrido com clareza. Construir juntos o plano formativo.</td></tr>
+          <tr><td class="col-n">7</td><td class="col-titulo">Ação pedagógica na turma</td><td class="col-quem">Professor(a) de classe</td><td class="col-prazo">Semana seguinte</td><td class="col-como">Abordar o tema com a turma de forma indireta e adequada à faixa etária, sem expor os envolvidos.</td></tr>
+          <tr><td class="col-n">8</td><td class="col-titulo">Avaliação da gravidade</td><td class="col-quem">Coordenação + Direção</td><td class="col-prazo">3–5 dias</td><td class="col-como">Se o ato configurar crime de racismo (Lei 7.716/89), acionar a direção para providências legais formais.</td></tr>
+          <tr><td class="col-n">9</td><td class="col-titulo">Follow-up</td><td class="col-quem">Comissão de Diversidade</td><td class="col-prazo">30 dias</td><td class="col-como">Verificar bem-estar da criança afetada, evolução da criança que praticou e percepção da família.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo laranja">5.3 Distinção importante: racismo x injúria racial</p>
+    <p class="texto">A equipe deve conhecer a diferença jurídica entre os dois termos, pois isso orienta o encaminhamento:</p>
+    <div class="tabela-wrap">
+      <table class="th-laranja">
+        <thead><tr><th>Conceito</th><th>Definição e implicação prática</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Racismo (Lei 7.716/89)</strong></td><td>Crime contra um grupo ou coletividade por sua raça ou cor. Ex: "pessoas negras não são inteligentes". Crime inafiançável e imprescritível. Pode exigir comunicação formal à autoridade.</td></tr>
+          <tr><td><strong>Injúria racial (CP, art. 140 §3º)</strong></td><td>Ofensa à dignidade de uma pessoa específica com elementos de raça, cor ou etnia. Ex: chamar uma criança específica pelo seu fenótipo de forma depreciativa. Crime com pena de 2 a 5 anos.</td></tr>
+          <tr><td><strong>Bullying com motivação racial</strong></td><td>Intimidação sistemática dirigida a uma criança por sua raça. Pode acumular ambos os enquadramentos acima. Exige protocolo combinado (racismo + bullying).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo laranja">5.4 Currículo e representatividade</p>
+    <p class="texto">Além de responder a situações, a escola tem obrigação preventiva de garantir a presença da história e cultura afro-brasileira e indígena no currículo. A equipe pedagógica deve verificar anualmente:</p>
+    <ul class="bul laranja">
+      <li>Cumprimento da Lei 10.639/03 em cada ano escolar — quais conteúdos, em quais disciplinas.</li>
+      <li>Presença de autores, personagens e referências negras e indígenas nos livros de época e nas indicações de leitura.</li>
+      <li>O 20 de novembro (Dia da Consciência Negra) está no calendário e é trabalhado pedagogicamente.</li>
+      <li>Existência de ao menos um professor com formação em Educação para as Relações Étnico-Raciais (ERER).</li>
+      <li>Mestres, artistas ou contadores de histórias negros e indígenas são convidados ao longo do ano, não apenas em datas comemorativas.</li>
+    </ul>
+  </section>
+
+  <!-- 6. NEURODIVERSIDADE -->
+  <section id="neurodiversidade">
+    <p class="secao-titulo">6. Eixo Neurodiversidade e PCDs</p>
+    <p class="texto">Com 93% de apoio, este é o eixo com maior consenso entre os respondentes. Os relatos revelam, porém, uma distância significativa entre a boa vontade declarada e a prática real: crianças neurodivergentes sendo alvo de piadas, famílias que sentiram pressão para não matricular ou não avançar seus filhos, e ausência de estratégias compartilhadas entre escola e família.</p>
+    <p class="texto">A escola conta com uma profissional de Atendimento Educacional Especializado (AEE), o que representa um avanço importante. Este protocolo busca estruturar o trabalho em torno dessa profissional e de toda a equipe.</p>
+
+    <p class="subsecao-titulo azul">6.1 PDI — Plano de Desenvolvimento Individualizado</p>
+    <p class="texto">O PDI é o instrumento central da inclusão. Deve ser elaborado para todo aluno com deficiência, transtorno do espectro autista, altas habilidades ou necessidade específica de aprendizagem identificada.</p>
+    <div class="lista-box azul">
+      <div class="lb-header">O PDI deve conter</div>
+      <ul class="lb-body">
+        <li>Perfil do aluno: história de desenvolvimento, diagnóstico (se houver), potencialidades e desafios.</li>
+        <li>Objetivos pedagógicos individualizados para o período (semestre ou ano).</li>
+        <li>Adaptações curriculares: conteúdo, forma de apresentação, avaliação, tempo, materiais.</li>
+        <li>Estratégias de manejo em sala e no recreio.</li>
+        <li>Responsabilidades: quem faz o quê (professor de classe, AEE, professores de matérias especiais, apoiador).</li>
+        <li>Rede de suporte externo: terapeutas, médicos, outros profissionais acompanhando a criança.</li>
+        <li>Cronograma de revisão: mínimo semestral, com participação da família.</li>
+      </ul>
+    </div>
+
+    <p class="subsecao-titulo azul">6.2 Fluxo de acolhimento de aluno neurodivergente ou PCD</p>
+    <div class="tabela-wrap">
+      <table class="tabela-fluxo th-azul">
+        <thead><tr><th>Etapa</th><th>O que fazer</th><th>Quem</th><th>Prazo</th><th>Como</th></tr></thead>
+        <tbody>
+          <tr><td class="col-n">1</td><td class="col-titulo">Comunicação família → escola</td><td class="col-quem">Família + Secretaria</td><td class="col-prazo">Na matrícula</td><td class="col-como">Formulário de saúde e desenvolvimento. Espaço para informar diagnósticos, laudos e necessidades específicas.</td></tr>
+          <tr><td class="col-n">2</td><td class="col-titulo">Reunião inicial de acolhimento</td><td class="col-quem">Coord. + AEE + Prof. de classe</td><td class="col-prazo">Até 15 dias</td><td class="col-como">Escuta ativa da família. Compreender a história do aluno. Apresentar as possibilidades da escola. Definir próximos passos.</td></tr>
+          <tr><td class="col-n">3</td><td class="col-titulo">Encaminhamento para avaliação (se sem diagnóstico)</td><td class="col-quem">AEE + Coordenação</td><td class="col-prazo">Até 30 dias</td><td class="col-como">Orientar família sobre avaliação neuropsicológica. Oferecer lista de profissionais de referência. Não exigir laudo para iniciar adaptações.</td></tr>
+          <tr><td class="col-n">4</td><td class="col-titulo">Elaboração do PDI</td><td class="col-quem">AEE + Prof. de classe + família</td><td class="col-prazo">Até 45 dias</td><td class="col-como">Reunião de construção conjunta. Família como parceira ativa, não como receptora passiva de decisões.</td></tr>
+          <tr><td class="col-n">5</td><td class="col-titulo">Alinhamento com toda a equipe</td><td class="col-quem">Coordenação + AEE</td><td class="col-prazo">Antes da implementação</td><td class="col-como">Reunião com todos os professores que atendem o aluno. Estratégias específicas. Registrar combinados.</td></tr>
+          <tr><td class="col-n">6</td><td class="col-titulo">Implementação das adaptações</td><td class="col-quem">Professores + AEE</td><td class="col-prazo">Contínuo</td><td class="col-como">Adaptações em sala, no recreio e nas avaliações conforme PDI. Registro de evolução.</td></tr>
+          <tr><td class="col-n">7</td><td class="col-titulo">Revisão semestral do PDI</td><td class="col-quem">AEE + família + coordenação</td><td class="col-prazo">A cada semestre</td><td class="col-como">O que evoluiu? O que não funcionou? O que precisa ser ajustado? Formalizar em nova versão do PDI.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo azul">6.3 Adaptações em sala — orientações práticas Waldorf</p>
+    <p class="texto">A Pedagogia Waldorf, com sua riqueza de abordagens artísticas, rítmicas e práticas, oferece um terreno fértil para a inclusão. Algumas orientações específicas:</p>
+    <div class="lista-box azul">
+      <div class="lb-header">Adaptações recomendadas</div>
+      <ul class="lb-body">
+        <li><strong>Ritmo e previsibilidade:</strong> crianças neurodivergentes respondem especialmente bem ao ritmo diário Waldorf — manter a sequência das atividades é em si uma adaptação inclusiva.</li>
+        <li><strong>Múltiplas vias de acesso:</strong> usar as três vias (artística/visual, auditiva/narrativa, prática/cinestésica) favorece diferentes perfis de aprendizagem.</li>
+        <li><strong>Ambiente organizado:</strong> reduzir estímulos visuais excessivos na sala quando necessário (sem poluição de cartazes e materiais).</li>
+        <li><strong>Tempo ampliado:</strong> para atividades escritas, provas e transições entre momentos.</li>
+        <li><strong>Lugar estratégico:</strong> posição na sala que minimize distração e facilite o apoio do professor.</li>
+        <li><strong>Euritmia e trabalhos manuais:</strong> especialmente úteis para crianças com dificuldades de integração sensorial e autorregulação.</li>
+        <li><strong>Apoiador em sala:</strong> quando indicado pelo PDI, o apoiador é parte da rotina da turma, sem isolar o aluno.</li>
+      </ul>
+    </div>
+
+    <p class="subsecao-titulo azul">6.4 Combate ao capacitismo no cotidiano</p>
+    <p class="texto">O capacitismo — a discriminação ou preconceito contra pessoas com deficiência — pode se manifestar de forma sutil no ambiente escolar:</p>
+    <ul class="bul azul">
+      <li>Professores ou colegas que completam as frases da criança antes que ela termine.</li>
+      <li>Expressões como "ele não consegue mesmo", "é o aluno do laudo", "essa turma é muito difícil por causa dele".</li>
+      <li>Criança neurodivergente sendo alvo de risos, imitações ou usada como referência negativa.</li>
+      <li>Festas, recreios e atividades que sistematicamente excluem crianças com mobilidade reduzida ou dificuldades sensoriais.</li>
+    </ul>
+    <p class="texto">Quando identificadas, essas situações devem ser tratadas com o mesmo rigor que outras formas de discriminação — utilizando o fluxo do eixo transversal de bullying (seção 8).</p>
+  </section>
+
+  <!-- 7. GÊNERO -->
+  <section id="genero">
+    <p class="secao-titulo">7. Eixo Gênero e Orientação Sexual</p>
+    <p class="texto">76% dos respondentes apoiam ações sobre gênero e orientação sexual na escola, mas este é o eixo com maior diversidade de opiniões. Os relatos concretos — meninos excluindo meninas das brincadeiras, uso de termos como "seu gay" como xingamento, comentários depreciativos sobre meninas — mostram que as situações que precisam de resposta já existem no cotidiano escolar, independentemente das posições da comunidade sobre o tema.</p>
+    <p class="texto">A abordagem proposta neste eixo parte de um ponto de convergência entre todas as visões: toda criança merece um ambiente seguro, onde não seja excluída, humilhada ou tratada com desrespeito. É desse ponto que a escola age — sem impor visões de mundo, mas garantindo dignidade para todos.</p>
+
+    <p class="subsecao-titulo verde">7.1 Princípios específicos para este eixo</p>
+    <ul class="bul verde">
+      <li><strong>Partir do concreto:</strong> a escola responde ao que acontece, não a posições teóricas. Exclusão de meninas, xingamentos homofóbicos e comentários depreciativos são situações que exigem resposta pedagógica, independentemente das convicções das famílias.</li>
+      <li><strong>Adequação por faixa etária:</strong> a Pedagogia Waldorf orienta que cada fase tem uma linguagem própria. As abordagens são diferenciadas por ciclo.</li>
+      <li><strong>Transparência com as famílias:</strong> ações planejadas para cada ciclo são comunicadas com antecedência. As famílias têm espaço para perguntas e diálogo.</li>
+      <li><strong>Nome social:</strong> alunos trans e não-binários têm direito legal ao uso do nome social (Resolução CNE/CP 1/2018). A escola adota essa prática formalmente.</li>
+    </ul>
+
+    <p class="subsecao-titulo verde">7.2 Abordagem por ciclo escolar</p>
+    <div class="tabela-wrap">
+      <table class="th-verde">
+        <thead><tr><th>Ciclo</th><th>Abordagem pedagógica recomendada</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Educação Infantil (0–6 anos)</strong></td><td>Foco no cuidado com o corpo e o respeito ao próximo. Brincar livre sem divisão rígida por gênero. Narrativas e bonecos que representem diversidade de famílias e papéis. Intervenção imediata quando há exclusão.</td></tr>
+          <tr><td><strong>Ensino Fundamental I (1º ao 5º ano)</strong></td><td>Reconhecimento e expressão de emoções. Resolução de conflitos com linguagem clara. Identificar e nomear situações de exclusão e chamar um adulto. Histórias com protagonistas de diferentes gêneros e origens.</td></tr>
+          <tr><td><strong>Ensino Fundamental II (6º ao 8º ano)</strong></td><td>Identidade e autoconhecimento dentro do currículo de época. Respeito à diversidade como valor humano. Combate explícito ao assédio verbal e à exclusão. Discussão sobre influência do ambiente digital nas relações presenciais.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo verde">7.3 Fluxo de ação — situação de discriminação de gênero</p>
+    <div class="tabela-wrap">
+      <table class="tabela-fluxo th-verde">
+        <thead><tr><th>Etapa</th><th>O que fazer</th><th>Quem</th><th>Prazo</th><th>Como</th></tr></thead>
+        <tbody>
+          <tr><td class="col-n">1</td><td class="col-titulo">Acolhimento imediato</td><td class="col-quem">Adulto presente</td><td class="col-prazo">No ato</td><td class="col-como">Interromper a situação com firmeza. Garantir que a criança afetada não seja exposta ou responsabilizada.</td></tr>
+          <tr><td class="col-n">2</td><td class="col-titulo">Escuta privada da criança afetada</td><td class="col-quem">Professor(a) de classe</td><td class="col-prazo">Imediato</td><td class="col-como">Escuta sem julgamento. Validar o sentimento. Perguntar o que a criança precisa. Não minimizar.</td></tr>
+          <tr><td class="col-n">3</td><td class="col-titulo">Registro do ocorrido</td><td class="col-quem">Professor(a) + Coordenação</td><td class="col-prazo">Mesmo dia</td><td class="col-como">Descrição factual. Contexto. Palavras ou atos específicos usados. Reincidência? Envolvidos e testemunhas.</td></tr>
+          <tr><td class="col-n">4</td><td class="col-titulo">Comunicação à família da criança afetada</td><td class="col-quem">Coordenação</td><td class="col-prazo">24 horas</td><td class="col-como">Relatar o ocorrido com clareza. Apresentar medidas adotadas. Escutar as demandas da família.</td></tr>
+          <tr><td class="col-n">5</td><td class="col-titulo">Abordagem com a turma</td><td class="col-quem">Professor(a) de classe</td><td class="col-prazo">Até 1 semana</td><td class="col-como">Trabalho pedagógico sobre respeito e convivência, adequado à faixa etária. Sem expor os envolvidos.</td></tr>
+          <tr><td class="col-n">6</td><td class="col-titulo">Conversa com a criança que praticou e sua família</td><td class="col-quem">Coordenação + Professor(a)</td><td class="col-prazo">48–72 horas</td><td class="col-como">Abordagem formativa. Compreender a origem. Construir compromisso de mudança. Envolver a família.</td></tr>
+          <tr><td class="col-n">7</td><td class="col-titulo">Acompanhamento</td><td class="col-quem">Professor(a) + Coord.</td><td class="col-prazo">30 dias</td><td class="col-como">Verificar se a situação se repetiu. Oferecer suporte à criança afetada. Registrar evolução.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. BULLYING -->
+  <section id="bullying">
+    <p class="secao-titulo">8. Eixo Transversal — Bullying e Convivência</p>
+    <p class="texto">O bullying atravessa os três eixos anteriores — pode ser motivado por raça, gênero, neurodiversidade ou por outros fatores como condição socioeconômica. Os dados da pesquisa mostram que 60% dos respondentes já identificaram situações na escola, e que crianças com diferentes perfis foram afetadas. A Lei 13.185/2015 obriga a escola a ter um plano formal de combate ao bullying.</p>
+
+    <p class="subsecao-titulo">8.1 Diferença entre conflito e bullying</p>
+    <p class="texto">Nem toda situação difícil entre crianças é bullying. A distinção é importante para a resposta adequada:</p>
+    <div class="tabela-wrap">
+      <table class="th-roxo">
+        <thead><tr><th>Conflito eventual</th><th>Bullying (intimidação sistemática)</th></tr></thead>
+        <tbody>
+          <tr><td>Ocorre uma vez ou esporadicamente.</td><td>Ocorre de forma repetida e sistemática.</td></tr>
+          <tr><td>Há relativo equilíbrio de poder entre as partes.</td><td>Há desequilíbrio de poder: a vítima tem dificuldade de se defender.</td></tr>
+          <tr><td>Pode ser resolvido pelas próprias crianças com apoio do adulto.</td><td>Requer intervenção estruturada do adulto e acompanhamento.</td></tr>
+          <tr><td>A criança que agride também se sente mal depois.</td><td>A criança que agride frequentemente não demonstra empatia ou remorso.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo">8.2 Tipos de bullying identificados na comunidade</p>
+    <p class="texto">A partir dos relatos do formulário, os seguintes tipos foram identificados no contexto da Waldorf Santos:</p>
+    <ul class="bul">
+      <li><strong>Bullying por exclusão:</strong> formação de grupos que sistematicamente rejeitam determinadas crianças.</li>
+      <li><strong>Bullying verbal:</strong> xingamentos, apelidos ofensivos, comentários sobre aparência, raça, condição social ou orientação sexual.</li>
+      <li><strong>Bullying de classe social:</strong> comentários e exclusão direcionados a alunos bolsistas (CEBAS).</li>
+      <li><strong>Bullying com motivação racial:</strong> situações que se enquadram simultaneamente nos eixos bullying e étnico-racial.</li>
+      <li><strong>Bullying por neurodiversidade:</strong> piadas, imitações e exclusão direcionadas a crianças atípicas.</li>
+    </ul>
+
+    <p class="subsecao-titulo">8.3 Fluxo de ação — bullying</p>
+    <div class="tabela-wrap">
+      <table class="tabela-fluxo th-roxo">
+        <thead><tr><th>Etapa</th><th>O que fazer</th><th>Quem</th><th>Prazo</th><th>Como</th></tr></thead>
+        <tbody>
+          <tr><td class="col-n">1</td><td class="col-titulo">Recebimento do relato</td><td class="col-quem">Comissão / Coordenação</td><td class="col-prazo">Confirmação em 48h</td><td class="col-como">Via canal formal (formulário, e-mail ou presencial). Confidencialidade garantida. Não julgar o relato.</td></tr>
+          <tr><td class="col-n">2</td><td class="col-titulo">Triagem e classificação</td><td class="col-quem">Coordenação + Comissão</td><td class="col-prazo">3 dias úteis</td><td class="col-como">É conflito pontual ou bullying sistemático? Há motivação racial, de gênero ou por neurodiversidade? Definir protocolo adequado.</td></tr>
+          <tr><td class="col-n">3</td><td class="col-titulo">Escuta separada de todas as partes</td><td class="col-quem">Coordenação pedagógica</td><td class="col-prazo">5 dias úteis</td><td class="col-como">Escutar vítima, agressor e testemunhas em momentos separados. Registrar cada escuta. Manter imparcialidade.</td></tr>
+          <tr><td class="col-n">4</td><td class="col-titulo">Plano de ação individualizado</td><td class="col-quem">Coordenação + professores</td><td class="col-prazo">7 dias úteis</td><td class="col-como">Para a vítima: suporte emocional, monitoramento, apoio se necessário. Para o agressor: medidas formativas graduais. Para a turma: trabalho pedagógico.</td></tr>
+          <tr><td class="col-n">5</td><td class="col-titulo">Comunicação às famílias</td><td class="col-quem">Coordenação</td><td class="col-prazo">Junto ao plano</td><td class="col-como">Reunião com todas as famílias envolvidas (separadamente). Explicar o ocorrido, as medidas e o que se espera de cada parte.</td></tr>
+          <tr><td class="col-n">6</td><td class="col-titulo">Implementação e acompanhamento</td><td class="col-quem">Professores + Coord.</td><td class="col-prazo">Contínuo</td><td class="col-como">Monitorar o cotidiano. Verificar se o comportamento cessou. Registrar evolução.</td></tr>
+          <tr><td class="col-n">7</td><td class="col-titulo">Avaliação e encerramento do caso</td><td class="col-quem">Comissão + Coordenação</td><td class="col-prazo">30 e 60 dias</td><td class="col-como">O caso foi resolvido? Há reincidência? Formalizar o encerramento com registro. Acionar rede externa se necessário.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo">8.4 Atenção especial — alunos bolsistas CEBAS</p>
+    <p class="texto">A pesquisa revelou de forma recorrente situações de preconceito de classe social envolvendo alunos bolsistas. A escola deve adotar medidas específicas para garantir a plena integração dessas crianças:</p>
+    <ul class="bul">
+      <li><strong>Protocolo de acolhimento:</strong> reunião de boas-vindas com a coordenação e a família antes do início das aulas.</li>
+      <li><strong>Comunicações neutras:</strong> revisar materiais e comunicados para eliminar linguagem que identifique ou diferencie famílias bolsistas.</li>
+      <li><strong>Formação do corpo docente:</strong> incluir reflexões sobre preconceito de classe nos encontros do colegiado.</li>
+      <li><strong>Monitoramento ativo:</strong> professores de classes com alunos bolsistas devem observar ativamente a dinâmica de integração nos primeiros meses.</li>
+    </ul>
+  </section>
+
+  <!-- 9. PREVENÇÃO -->
+  <section id="prevencao">
+    <p class="secao-titulo">9. Ações Preventivas — Calendário Anual</p>
+    <p class="texto">Este protocolo não se limita à resposta a situações. A prevenção é seu componente mais importante. As ações abaixo devem ser planejadas e executadas anualmente, com responsáveis designados e registros de realização.</p>
+
+    <div class="tabela-wrap">
+      <table class="th-roxo">
+        <thead><tr><th>Período</th><th>Ação preventiva</th><th>Responsável</th></tr></thead>
+        <tbody>
+          <tr><td>Início do ano letivo</td><td>Apresentação do protocolo e do canal de comunicação para todas as famílias nas reuniões de classe.</td><td>Coordenação + Comissão</td></tr>
+          <tr><td>Início do ano letivo</td><td>Formação interna da equipe pedagógica: leitura e discussão deste protocolo.</td><td>Coordenação pedagógica</td></tr>
+          <tr><td>1º semestre</td><td>Roda de conversa com famílias: tema definido pela Comissão (étnico-racial, neurodiversidade ou gênero).</td><td>Comissão de Diversidade</td></tr>
+          <tr><td>1º semestre</td><td>Revisão curricular: o currículo de cada ano contempla as Leis 10.639 e 11.645?</td><td>Corpo docente + Coord.</td></tr>
+          <tr><td>Abril (Mês da Diversidade)</td><td>Ação pedagógica em sala por faixa etária: respeito às diferenças, convivência, pertencimento.</td><td>Professores de classe</td></tr>
+          <tr><td>Junho</td><td>Revisão semestral dos PDIs ativos com as famílias.</td><td>AEE + famílias</td></tr>
+          <tr><td>2º semestre</td><td>Roda de conversa com famílias: segundo tema do ano.</td><td>Comissão de Diversidade</td></tr>
+          <tr><td>Outubro</td><td>Campanha escolar de combate ao bullying (Lei 13.185/2015 — Outubro Rosa e Outubro Anti-Bullying).</td><td>Comissão + Coord.</td></tr>
+          <tr><td>Novembro (Consciência Negra)</td><td>Atividades pedagógicas específicas sobre história e cultura afro-brasileira em todos os ciclos.</td><td>Professores de classe</td></tr>
+          <tr><td>Dezembro</td><td>Revisão anual do protocolo: o que funcionou, o que precisa ser ajustado, novos casos registrados.</td><td>Comissão + Coordenação</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10. FORMAÇÃO -->
+  <section id="formacao">
+    <p class="secao-titulo">10. Formação Continuada</p>
+    <p class="texto">A efetividade deste protocolo depende diretamente da formação da equipe pedagógica. A pesquisa com a comunidade foi clara: as famílias querem professores preparados. O Decreto 12.686/2025 também estabelece a formação continuada como obrigação institucional, não iniciativa individual.</p>
+
+    <p class="subsecao-titulo">10.1 Formações prioritárias</p>
+    <div class="tabela-wrap">
+      <table class="th-roxo">
+        <thead><tr><th>Tema</th><th>Referência / Oferecedor</th></tr></thead>
+        <tbody>
+          <tr><td>Educação para as Relações Étnico-Raciais (ERER)</td><td>FEWB — Federação das Escolas Waldorf do Brasil / Cursos online SESI-SP</td></tr>
+          <tr><td>Letramento racial para educadores</td><td>MPPW — Movimento Preto na Pedagogia Waldorf (nacional)</td></tr>
+          <tr><td>Orixalidades e Educação Étnico-Racial</td><td>FRS — Federação Rudolf Steiner (São Paulo)</td></tr>
+          <tr><td>Caminhos para a Inclusão (neurodiversidade)</td><td>FRS — Federação Rudolf Steiner (São Paulo)</td></tr>
+          <tr><td>Compreender para Educar — TEA e inclusão</td><td>Bruno Calegaro (cursos presenciais e online)</td></tr>
+          <tr><td>Abordagem restaurativa na escola</td><td>Instituto Pazes / Noos (cursos nacionais)</td></tr>
+          <tr><td>Prevenção e resposta ao bullying</td><td>CFP — Conselho Federal de Psicologia / materiais gratuitos online</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo">10.2 Formação interna — grupo de estudo permanente</p>
+    <p class="texto">Além das formações externas, a escola deve manter um grupo de estudo interno sobre diversidade e inclusão, com encontros mensais do colegiado. Sugestões de textos, filmes e bibliografias para o grupo:</p>
+    <ul class="bul">
+      <li><em>O Pacto da Branquitude</em> — Cida Bento (étnico-racial)</li>
+      <li><em>Pequeno Manual Antirracista</em> — Djamila Ribeiro (étnico-racial)</li>
+      <li><em>Neurotribes</em> — Steve Silberman (neurodiversidade)</li>
+      <li><em>O Fim do Bullying</em> — Betterfly/ONG Modus Vivendi (bullying)</li>
+      <li><em>Mentes que Funcionam Diferente</em> — Thomas Armstrong (neurodiversidade na educação)</li>
+    </ul>
+  </section>
+
+  <!-- 11. MONITORAMENTO -->
+  <section id="monitoramento">
+    <p class="secao-titulo">11. Monitoramento e Revisão</p>
+    <p class="texto">A efetividade deste protocolo deve ser avaliada sistematicamente. A Comissão de Diversidade é responsável pelo monitoramento, com apoio da coordenação pedagógica.</p>
+
+    <p class="subsecao-titulo">11.1 Indicadores de acompanhamento</p>
+    <div class="tabela-wrap">
+      <table class="th-roxo">
+        <thead><tr><th>Indicador</th><th>Meta / Referência</th></tr></thead>
+        <tbody>
+          <tr><td>Número de ocorrências registradas por semestre</td><td>Redução progressiva; registro de 100% dos casos identificados</td></tr>
+          <tr><td>Tempo médio de resposta ao relato via canal formal</td><td>Confirmação em até 48 horas úteis</td></tr>
+          <tr><td>Percentual de PDIs revisados semestralmente</td><td>100% dos alunos com PDI ativo revisados a cada semestre</td></tr>
+          <tr><td>Número de formações realizadas para docentes por ano</td><td>Mínimo 2 formações externas + encontros mensais internos</td></tr>
+          <tr><td>Participação das famílias nas ações da Comissão</td><td>Registro de presença em todas as ações abertas à comunidade</td></tr>
+          <tr><td>Aplicação de pesquisa de percepção semestral com famílias</td><td>Mínimo 60% de participação; evolução positiva nos indicadores de segurança</td></tr>
+          <tr><td>Auditorias curriculares (Leis 10.639 e 11.645)</td><td>Mínimo 1 auditoria por ano letivo, com registro e plano de ajuste</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subsecao-titulo">11.2 Revisão anual do protocolo</p>
+    <p class="texto">Em dezembro de cada ano, a Comissão de Diversidade convoca uma reunião de revisão com:</p>
+    <ul class="bul">
+      <li>Levantamento dos casos registrados no ano: tipos, encaminhamentos, resoluções.</li>
+      <li>Avaliação das ações preventivas realizadas: o que funcionou, o que não funcionou.</li>
+      <li>Atualização do texto do protocolo com base nos aprendizados do ano.</li>
+      <li>Consulta às famílias: pesquisa breve de percepção sobre segurança e pertencimento.</li>
+      <li>Aprovação da versão revisada pela coordenação pedagógica e pela direção.</li>
+    </ul>
+    <p class="texto">A versão atualizada deve ser comunicada a toda a comunidade no início do ano letivo seguinte.</p>
+  </section>
+
+  <!-- 12. ENCERRAMENTO -->
+  <section id="encerramento">
+    <p class="secao-titulo">12. Considerações Finais</p>
+    <p class="texto">Este protocolo é, antes de tudo, uma declaração de intenção: a Escola Waldorf Santos não aceita que nenhuma criança se sinta menos digna, menos capaz ou menos pertencente por quem ela é. Essa declaração precisa se traduzir em procedimentos concretos, responsabilidades claras e compromisso coletivo.</p>
+    <p class="texto">A Pedagogia Waldorf nos convida a ver cada criança como portadora de um destino único e valioso. Esse olhar é, em si, a base mais profunda de uma educação anti-discriminatória: quando a escola aprende a ver cada ser humano com essa profundidade, o preconceito não encontra onde se instalar.</p>
+
+    <div class="quote-box" style="margin-top: 1.8rem;">
+      "Precisamos orientar professores e familiares sobre neurodivergência, com estratégias de manejo no contexto escolar eficazes — a escola e a família precisam trabalhar juntas." — <em>Membro da comunidade Waldorf Santos</em>
+    </div>
+    <div class="quote-box verde" style="margin-top: 1rem;">
+      "A convivência das crianças típicas com crianças atípicas é muito enriquecedora, principalmente na normalização de que cada pessoa tem uma velocidade, um ritmo, um tempo." — <em>Membro da comunidade Waldorf Santos</em>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="capa-divider"></div>
+    <p class="f-comissao">Comissão de Diversidade, Cultura e Pertencimento</p>
+    <p class="f-escola">Escola Waldorf Santos — 2026</p>
+    <p class="f-versao">Versão 2.0 — Documento vivo, revisado anualmente</p>
+  </footer>
+
+</div>
+</body>
+</html>
